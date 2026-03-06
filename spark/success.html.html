@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the New Chapter | Spark & Sync</title>
+    
+    <!-- External Assets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#FBFAF8', 
+                            100: '#F5F0EB', 
+                            200: '#EBE0D6',
+                            800: '#44403C', 
+                            900: '#1C1917', 
+                            accent: '#E11D48', 
+                            accentDim: '#FFF1F2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FBFAF8; color: #1C1917; -webkit-font-smoothing: antialiased; overflow: hidden; }
+        .confetti { position: absolute; width: 8px; height: 8px; border-radius: 2px; opacity: 0.8; z-index: 0; pointer-events: none; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(235, 224, 214, 0.5); }
+    </style>
+
+    <!-- 
+    <!-- Chosen Palette: "Premium Stone & Rose" - Consistent with the elite brand identity. -->
+    <!-- Application Structure Plan: Full-screen celebration view -> High-impact success messaging -> Direct gateway to the product (Dashboard). -->
+    <!-- Visualization & Content Choices: Animated JS confetti for delight; Playfair Display for "Editorial" success messaging. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    -->
+</head>
+<body class="flex items-center justify-center min-h-screen p-6 relative">
+
+    <div class="max-w-xl w-full glass-panel rounded-[4rem] p-10 md:p-16 shadow-2xl text-center relative z-10 animate-fade-in">
+        
+        <!-- Success Indicator -->
+        <div class="mb-10">
+            <div class="w-24 h-24 bg-brand-100 text-brand-900 rounded-full flex items-center justify-center text-3xl mx-auto mb-8 shadow-inner">
+                ✓
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.4em] text-brand-accent mb-4">Payment Confirmed</p>
+            <h1 class="font-serif text-5xl md:text-6xl font-bold mb-6 italic leading-tight">
+                The drift ends <br><span class="text-brand-accent">today.</span>
+            </h1>
+            <p class="text-brand-800 opacity-70 text-lg leading-relaxed font-light max-w-sm mx-auto">
+                Your commitment to reconnection is official. Aura and your 30-Day Blueprint are waiting for you.
+            </p>
+        </div>
+
+        <!-- Access Section -->
+        <div class="bg-brand-50 rounded-[2.5rem] p-8 mb-10 border border-brand-100">
+            <h4 class="text-[10px] font-bold text-brand-900 opacity-40 uppercase tracking-widest mb-2">Private Access Link</h4>
+            <p class="text-sm font-medium text-brand-900 mb-6 italic">Enter your workspace to begin your Day 1 mission.</p>
+            <a href="dashboard.html" class="block bg-brand-900 text-white px-8 py-5 rounded-full font-bold hover:bg-brand-accent transition-all transform hover:-translate-y-1 shadow-xl text-lg">
+                Enter My Dashboard
+            </a>
+        </div>
+
+        <p class="text-[11px] text-brand-800 opacity-40 leading-loose">
+            A confirmation receipt has been sent to your inbox. <br>
+            Need assistance? <span class="font-bold border-b border-brand-200">concierge@sparkandsync.com</span>
+        </p>
+    </div>
+
+    <!-- Celebration Logic -->
+    <script>
+        function createConfetti() {
+            const colors = ['#E11D48', '#1C1917', '#EBE0D6', '#F5F0EB'];
+            const count = 40;
+            
+            for (let i = 0; i < count; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-20px';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.width = (Math.random() * 8 + 4) + 'px';
+                c.style.height = c.style.width;
+                c.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(c);
+                
+                const duration = 3000 + Math.random() * 4000;
+                const horizontalMovement = (Math.random() - 0.5) * 200;
+                
+                c.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(110vh) translateX(${horizontalMovement}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], { 
+                    duration: duration, 
+                    easing: 'cubic-bezier(0.1, 0.5, 0.3, 1)',
+                    iterations: 1 
+                }).onfinish = () => c.remove();
+            }
+        }
+
+        // Initial burst
+        setTimeout(createConfetti, 300);
+        // Secondary burst
+        setTimeout(createConfetti, 1200);
+    </script>
+</body>
+</html>

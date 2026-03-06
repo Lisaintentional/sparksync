@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Relationship Diagnostic | Deep Insight</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#FBFAF8', // Warm white
+                            100: '#F5F0EB', // Light beige
+                            200: '#EBE0D6',
+                            800: '#44403C', // Warm charcoal
+                            900: '#1C1917', // Black
+                            accent: '#E11D48', // Rose red (Passion)
+                            accentDim: '#FFF1F2',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling - Mandatory Requirement */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Cap width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Default height */
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F0EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6C0B0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A89080;
+        }
+
+        /* Utility for hiding scrollbar in steps */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <!-- 
+    Placeholder Comments Required by System Prompt:
+    
+    <!-- Chosen Palette: "Warm Stone & Rose" - Selected to convey intimacy, seriousness, and premium warmth. -->
+    
+    <!-- Application Structure Plan: 
+         1. Hero Section: Emotional hook and clear value proposition.
+         2. Interactive Quiz Interface: Single-question flow to maintain focus, with progress tracking.
+         3. Analysis Transition: A "Fake Loader" to build anticipation and perceived value of the calculation.
+         4. Results Dashboard: 
+            - Archetype Reveal (Personalized naming based on scores).
+            - Radar Chart (Visual footprint).
+            - Detailed Breakdown (Accordions for specific category insights).
+            - Action Plan (The "Blueprint" upsell).
+    -->
+    
+    <!-- Visualization & Content Choices:
+         - Radar Chart: Chosen to show the "shape" of the relationship balance. Interactive tooltips provide context.
+         - Dynamic Text Injection: Used to replace generic "Good/Bad" labels with personalized diagnostic text (e.g., "The Roommates" vs "The Power Couple").
+         - Progress Bars: Used in the breakdown section for quick readability of strengths/weaknesses.
+         - NO SVG/Mermaid: All visuals are CSS shapes, Unicode, or Chart.js canvas.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    -->
+
+</head>
+<body class="bg-brand-50 text-brand-900 min-h-screen flex flex-col font-sans antialiased selection:bg-brand-accent selection:text-white overflow-x-hidden">
+
+    <!-- =======================
+         NAV & HEADER 
+         ======================= -->
+    <nav class="w-full py-6 px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto z-10 relative">
+        <div class="font-serif text-2xl font-bold tracking-tight text-brand-900">
+            Spark<span class="text-brand-accent">&</span>Sync
+        </div>
+        <div class="text-xs font-semibold tracking-widest uppercase opacity-60">
+            Diagnostic Tool v2.0
+        </div>
+    </nav>
+
+    <!-- =======================
+         MAIN CONTENT AREA 
+         ======================= -->
+    <main id="app-container" class="flex-grow flex flex-col items-center justify-center w-full px-4 md:px-8 max-w-5xl mx-auto mb-12 relative">
+        
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-brand-200 rounded-full blur-3xl opacity-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-accent rounded-full blur-3xl opacity-5 translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <!-- VIEW 1: INTRO / HERO -->
+        <div id="view-intro" class="text-center max-w-2xl animate-fade-in w-full">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-100 border border-brand-200 text-brand-800 text-xs font-bold tracking-widest uppercase mb-6">
+                Relationship Health Check
+            </span>
+            <h1 class="font-serif text-4xl md:text-6xl leading-tight mb-6 text-brand-900">
+                What’s actually holding your relationship back?
+            </h1>
+            <p class="text-lg text-brand-800 opacity-80 mb-10 leading-relaxed">
+                Relationships don't fail overnight. They drift. Take this 2-minute clinical diagnostic to uncover your unique "Relationship Fingerprint" and get a personalized roadmap back to connection.
+            </p>
+            <button onclick="app.startQuiz()" class="group relative inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white transition-all duration-200 bg-brand-900 rounded-full hover:bg-brand-accent hover:shadow-lg hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-900">
+                Start Analysis
+                <span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <p class="mt-4 text-xs text-brand-800 opacity-50">
+                100% Private & Confidential.
+            </p>
+        </div>
+
+        <!-- VIEW 2: QUIZ INTERFACE -->
+        <div id="view-quiz" class="hidden w-full max-w-xl bg-white rounded-2xl shadow-xl border border-brand-100 overflow-hidden relative">
+            <!-- Progress Bar -->
+            <div class="w-full h-1 bg-brand-100">
+                <div id="progress-bar" class="h-full bg-brand-900 transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+
+            <div class="p-8 md:p-12">
+                <!-- Category Label -->
+                <div id="quiz-category" class="text-xs font-bold tracking-widest text-brand-accent uppercase mb-4">
+                    Communication
+                </div>
+
+                <!-- Question Text -->
+                <h2 id="quiz-question" class="font-serif text-2xl md:text-3xl text-brand-900 mb-10 min-h-[4rem]">
+                    When we argue, we usually resolve it calmly and feel heard.
+                </h2>
+
+                <!-- Options -->
+                <div id="quiz-options" class="flex flex-col gap-3">
+                    <!-- Buttons generated by JS -->
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="bg-brand-50 px-8 py-4 text-xs text-brand-800 opacity-60 flex justify-between items-center border-t border-brand-100">
+                <span id="question-counter">Question 1 of 15</span>
+                <span>Select the most honest answer</span>
+            </div>
+        </div>
+
+        <!-- VIEW 3: ANALYZING (Fake Loader) -->
+        <div id="view-analyzing" class="hidden text-center animate-fade-in">
+            <div class="relative w-24 h-24 mx-auto mb-8">
+                <div class="absolute inset-0 border-4 border-brand-100 rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-brand-accent border-t-transparent rounded-full animate-spin"></div>
+            </div>
+            <h2 class="font-serif text-2xl mb-2">Analyzing Patterns...</h2>
+            <p id="analysis-text" class="text-brand-800 opacity-70 text-sm">Mapping communication styles...</p>
+        </div>
+
+        <!-- VIEW 4: RESULTS DASHBOARD -->
+        <div id="view-results" class="hidden w-full max-w-5xl animate-slide-up">
+            
+            <!-- Result Header -->
+            <div class="text-center mb-12">
+                <p class="text-sm font-bold tracking-widest text-brand-800 uppercase opacity-60 mb-2">Analysis Complete</p>
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Your Relationship Archetype: <br/><span id="result-archetype" class="text-brand-accent italic">The Silent Partners</span></h2>
+                <p id="result-summary" class="max-w-2xl mx-auto text-brand-800 leading-relaxed opacity-90">
+                    Your relationship is stable and functional, but you've lost the spark. You function well as a logistical team, but the emotional intimacy has drifted.
+                </p>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                
+                <!-- Col 1: Visual Data -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-brand-100 flex flex-col items-center justify-center">
+                    <h3 class="font-serif text-xl mb-6 self-start w-full border-b border-brand-100 pb-4">Visual Footprint</h3>
+                    
+                    <!-- Chart Container (Mandatory Style) -->
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    
+                    <div class="mt-6 text-xs text-center text-brand-800 opacity-60 max-w-sm">
+                        *This chart represents the balance of your relationship. Ideal relationships have a wide, circular footprint.
+                    </div>
+                </div>
+
+                <!-- Col 2: Text Breakdown -->
+                <div class="flex flex-col gap-6">
+                    
+                    <!-- Highest Score Card -->
+                    <div class="bg-brand-50 rounded-2xl p-6 border-l-4 border-green-500 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">★</span>
+                            <h4 class="font-bold text-sm uppercase tracking-wider text-brand-900">Your Superpower</h4>
+                        </div>
+                        <h3 id="strength-title" class="font-serif text-2xl text-green-900 mb-2">Trust & Safety</h3>
+                        <p id="strength-desc" class="text-sm text-brand-800 opacity-80">
+                            You have built an incredible foundation. You rely on each other. This is the hardest part to build, and you have it.
+                        </p>
+                    </div>
+
+                    <!-- Lowest Score Card -->
+                    <div class="bg-white rounded-2xl p-6 border-l-4 border-brand-accent shadow-lg ring-1 ring-brand-100">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">⚠</span>
+                            <h4 class="font-bold text-sm uppercase tracking-wider text-brand-accent">Critical Growth Area</h4>
+                        </div>
+                        <h3 id="weakness-title" class="font-serif text-2xl text-brand-900 mb-2">Intimacy & Passion</h3>
+                        <p id="weakness-desc" class="text-sm text-brand-800 opacity-80">
+                            This score indicates a "roommate phase." The physical and emotional spark needs immediate oxygen before it extinguishes completely.
+                        </p>
+                    </div>
+
+                    <!-- Category List Breakdown -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-brand-100">
+                        <h4 class="font-bold text-sm uppercase tracking-wider mb-4 border-b border-brand-100 pb-2">Category Scores</h4>
+                        <div id="score-list" class="space-y-4">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA / Upsell Section -->
+            <div class="bg-brand-900 text-brand-50 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="font-serif text-3xl md:text-4xl mb-6">Don't let this slide any further.</h2>
+                    <p class="max-w-xl mx-auto text-brand-200 mb-8 text-lg">
+                        Based on your archetype (<span id="cta-archetype">Dynamic</span>), we have generated a customized 30-Day Action Plan to boost your <span id="cta-focus">Intimacy</span> score.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 items-center">
+                        <button id="buy-btn" class="bg-brand-accent hover:bg-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-xl transform hover:scale-105 transition-all w-full sm:w-auto text-lg">
+                            Get My 30-Day Blueprint — $27
+                        </button>
+                    </div>
+                    
+                    <p class="mt-6 text-xs text-brand-400 font-bold uppercase tracking-widest">
+                        🔒 Secure Checkout • Immediate Access
+                    </p>
+                </div>
+                
+                <!-- Abstract BG pattern -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            </div>
+
+            <!-- Email Capture for Free Results -->
+            <div class="mt-12 text-center max-w-md mx-auto">
+                <p class="text-sm text-brand-800 mb-4">Want to save these results for later?</p>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-lg border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-accent bg-white">
+                    <button class="px-6 py-3 bg-brand-200 hover:bg-brand-300 text-brand-900 font-semibold rounded-lg transition-colors">
+                        Save
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- =======================
+         JAVASCRIPT LOGIC 
+         ======================= -->
+    <script>
+        // --- DATA STORE ---
+        const quizData = {
+            categories: ['Communication', 'Intimacy', 'Vision', 'Trust', 'Fun'],
+            questions: [
+                // Communication
+                { cat: 'Communication', text: "When we have a disagreement, I feel heard and understood." },
+                { cat: 'Communication', text: "We talk about deep topics, not just logistics and schedules." },
+                { cat: 'Communication', text: "I feel safe expressing my true feelings without fear of judgment." },
+                // Intimacy
+                { cat: 'Intimacy', text: "We prioritize physical affection (hugs, kissing, touch) daily." },
+                { cat: 'Intimacy', text: "Our sexual connection feels satisfying and connected." },
+                { cat: 'Intimacy', text: "I feel emotionally close to my partner right now." },
+                // Vision
+                { cat: 'Vision', text: "We have shared goals for the next 1-5 years." },
+                { cat: 'Vision', text: "We support each other's individual dreams and ambitions." },
+                { cat: 'Vision', text: "We agree on financial priorities and lifestyle choices." },
+                // Trust
+                { cat: 'Trust', text: "I trust my partner completely with my heart and our future." },
+                { cat: 'Trust', text: "We are reliable; we do what we say we will do." },
+                { cat: 'Trust', text: "There are no significant secrets between us." },
+                // Fun
+                { cat: 'Fun', text: "We laugh together frequently." },
+                { cat: 'Fun', text: "We go on dates or have dedicated quality time regularly." },
+                { cat: 'Fun', text: "My partner is still one of my favorite people to hang out with." }
+            ],
+            feedback: {
+                low: {
+                    'Communication': { title: "The Silent Wall", desc: "You are talking, but not connecting. Resentment is likely building in the silence." },
+                    'Intimacy': { title: "The Roommates", desc: "You function well logistically, but the lover energy has faded. This is dangerous ground." },
+                    'Vision': { title: "Drifting Apart", desc: "You are growing, but in different directions. You need a shared North Star." },
+                    'Trust': { title: "Shaky Ground", desc: "Without safety, nothing else works. Rebuilding trust must be priority #1." },
+                    'Fun': { title: "All Work, No Play", desc: "The joy has been sucked out by responsibility. You need to remember why you fell in love." }
+                },
+                high: {
+                    'Communication': { title: "Deep Sync", desc: "You have excellent dialogue skills." },
+                    'Intimacy': { title: "Electric Connection", desc: "The spark is very much alive." },
+                    'Vision': { title: "Unified Front", desc: "You are moving through life as a team." },
+                    'Trust': { title: "Rock Solid", desc: "You have a foundation of steel." },
+                    'Fun': { title: "Best Friends", desc: "You genuinely enjoy each other's company." }
+                }
+            }
+        };
+
+        const appState = {
+            currentQuestionIndex: 0,
+            answers: [], // Array of scores (1-5)
+            scores: {}   // Object mapped by category
+        };
+
+        // --- CORE APP LOGIC ---
+
+        const app = {
+            init: () => {
+                // Ensure views are reset
+            },
+
+            startQuiz: () => {
+                document.getElementById('view-intro').classList.add('hidden');
+                const quizView = document.getElementById('view-quiz');
+                quizView.classList.remove('hidden');
+                quizView.classList.add('animate-fade-in');
+                app.renderQuestion();
+            },
+
+            renderQuestion: () => {
+                const q = quizData.questions[appState.currentQuestionIndex];
+                
+                // Update UI Texts
+                document.getElementById('quiz-category').innerText = q.cat;
+                document.getElementById('quiz-question').innerText = q.text;
+                document.getElementById('question-counter').innerText = `Question ${appState.currentQuestionIndex + 1} of ${quizData.questions.length}`;
+                
+                // Update Progress
+                const progressPct = ((appState.currentQuestionIndex) / quizData.questions.length) * 100;
+                document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+                // Render Options
+                const optionsContainer = document.getElementById('quiz-options');
+                optionsContainer.innerHTML = '';
+                
+                const labels = [
+                    { val: 1, text: "Never / Strongly Disagree" },
+                    { val: 2, text: "Rarely" },
+                    { val: 3, text: "Sometimes" },
+                    { val: 4, text: "Often" },
+                    { val: 5, text: "Always / Strongly Agree" }
+                ];
+
+                labels.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left px-6 py-4 rounded-xl border border-brand-200 hover:border-brand-900 hover:bg-brand-50 transition-all duration-200 font-medium text-brand-800 text-sm md:text-base group flex items-center justify-between";
+                    btn.innerHTML = `
+                        <span>${opt.text}</span>
+                        <span class="w-4 h-4 rounded-full border border-brand-300 group-hover:bg-brand-900 transition-colors"></span>
+                    `;
+                    btn.onclick = () => app.handleAnswer(opt.val);
+                    optionsContainer.appendChild(btn);
+                });
+            },
+
+            handleAnswer: (val) => {
+                // Save Answer
+                const currentCat = quizData.questions[appState.currentQuestionIndex].cat;
+                appState.answers.push({ cat: currentCat, val: val });
+
+                // Next Question or Finish
+                appState.currentQuestionIndex++;
+                
+                if (appState.currentQuestionIndex < quizData.questions.length) {
+                    // Smooth transition effect could go here
+                    app.renderQuestion();
+                } else {
+                    app.finishQuiz();
+                }
+            },
+
+            finishQuiz: () => {
+                // Hide Quiz
+                document.getElementById('view-quiz').classList.add('hidden');
+                
+                // Show Loader
+                const loader = document.getElementById('view-analyzing');
+                loader.classList.remove('hidden');
+
+                // Calculate Scores
+                app.calculateResults();
+
+                // Fake Timeout for "Analysis" feel
+                const statusText = document.getElementById('analysis-text');
+                setTimeout(() => { statusText.innerText = "Calculating category weights..." }, 800);
+                setTimeout(() => { statusText.innerText = "Generating your Blueprint..." }, 1600);
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    app.showResults();
+                }, 2500);
+            },
+
+            calculateResults: () => {
+                // Initialize scores
+                quizData.categories.forEach(cat => appState.scores[cat] = 0);
+                
+                // Sum scores
+                appState.answers.forEach(ans => {
+                    appState.scores[ans.cat] += ans.val;
+                });
+
+                // Normalize to 0-10 scale (Since there are 3 questions per cat, max is 15. 15/1.5 = 10)
+                // Actually, max score is 15 per category. Let's keep it simple and just map to 10.
+                // (Score / 15) * 10
+                Object.keys(appState.scores).forEach(key => {
+                    appState.scores[key] = Math.round((appState.scores[key] / 15) * 10);
+                });
+            },
+
+            determineArchetype: (scores) => {
+                const intimacy = scores['Intimacy'];
+                const communication = scores['Communication'];
+                const trust = scores['Trust'];
+                
+                if (trust < 5) return "The Fragile Foundation";
+                if (intimacy < 5 && communication > 7) return "The Platonic Partners";
+                if (intimacy > 7 && communication < 5) return "The Volatile Lovers";
+                if (communication < 4 && intimacy < 4) return "The Drifting Strangers";
+                if (Object.values(scores).every(s => s > 7)) return "The Power Couple";
+                return "The Unbalanced Duo"; // Default
+            },
+
+            showResults: () => {
+                const resultsView = document.getElementById('view-results');
+                resultsView.classList.remove('hidden');
+
+                // 1. Populate Archetype
+                const archetype = app.determineArchetype(appState.scores);
+                document.getElementById('result-archetype').innerText = archetype;
+                document.getElementById('cta-archetype').innerText = archetype;
+
+                // 2. Identify Highs/Lows
+                const sortedCats = Object.entries(appState.scores).sort((a, b) => b[1] - a[1]);
+                const bestCat = sortedCats[0];
+                const worstCat = sortedCats[sortedCats.length - 1];
+
+                // Update Strength Card
+                document.getElementById('strength-title').innerText = bestCat[0];
+                document.getElementById('strength-desc').innerText = quizData.feedback.high[bestCat[0]].desc;
+
+                // Update Weakness Card
+                document.getElementById('weakness-title').innerText = worstCat[0];
+                document.getElementById('weakness-desc').innerText = quizData.feedback.low[worstCat[0]].desc;
+                document.getElementById('cta-focus').innerText = worstCat[0];
+
+                // 3. Render Chart
+                app.renderChart();
+
+                // 4. Render Score List
+                const listContainer = document.getElementById('score-list');
+                quizData.categories.forEach(cat => {
+                    const score = appState.scores[cat];
+                    const row = document.createElement('div');
+                    row.className = "flex items-center gap-4 text-sm";
+                    row.innerHTML = `
+                        <div class="w-24 font-medium text-brand-900">${cat}</div>
+                        <div class="flex-grow h-2 bg-brand-100 rounded-full overflow-hidden">
+                            <div class="h-full ${score > 7 ? 'bg-green-500' : (score > 4 ? 'bg-yellow-400' : 'bg-brand-accent')}" style="width: ${score * 10}%"></div>
+                        </div>
+                        <div class="w-8 text-right font-bold text-brand-800">${score}/10</div>
+                    `;
+                    listContainer.appendChild(row);
+                });
+            },
+
+            renderChart: () => {
+                const ctx = document.getElementById('radarChart').getContext('2d');
+                
+                // Chart.js Setup
+                new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: quizData.categories,
+                        datasets: [{
+                            label: 'Your Relationship Footprint',
+                            data: quizData.categories.map(c => appState.scores[c]),
+                            backgroundColor: 'rgba(225, 29, 72, 0.2)', // brand-accent with opacity
+                            borderColor: '#E11D48', // brand-accent
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#E11D48',
+                            pointHoverBackgroundColor: '#E11D48',
+                            pointHoverBorderColor: '#fff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false, // Critical for container compliance
+                        scales: {
+                            r: {
+                                min: 0,
+                                max: 10,
+                                ticks: {
+                                    display: false, // Hide numbers on axis for cleaner look
+                                    stepSize: 2
+                                },
+                                pointLabels: {
+                                    font: {
+                                        family: 'Inter',
+                                        size: 12,
+                                        weight: '600'
+                                    },
+                                    color: '#44403C'
+                                },
+                                grid: {
+                                    color: '#EBE0D6'
+                                },
+                                angleLines: {
+                                    color: '#EBE0D6'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: '#1C1917',
+                                titleFont: { family: 'Playfair Display' },
+                                bodyFont: { family: 'Inter' },
+                                padding: 12,
+                                cornerRadius: 8
+                            }
+                        }
+                    }
+                });
+            }
+        };
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+    </script>
+</body>
+</html>
